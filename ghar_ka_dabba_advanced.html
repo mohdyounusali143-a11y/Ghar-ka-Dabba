@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghar Ka Dabba - Pro</title>
+<style>
+:root{
+  --brand:#ff7043;
+  --brand2:#ff9a76;
+  --dark:#222;
+  --bg:#f4f6f8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);}
+header{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;padding:18px 16px;position:sticky;top:0;z-index:10}
+.header-row{display:flex;align-items:center;gap:12px}
+.hamburger{font-size:24px;cursor:pointer}
+h1{margin:0;font-size:22px}
+nav{background:var(--dark);color:#fff;display:flex;justify-content:center;gap:18px;padding:10px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+.container{max-width:1100px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.button{display:inline-block;background:var(--brand);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;border:none;cursor:pointer}
+.button.secondary{background:#555}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin:6px 0}
+.small{font-size:12px;color:#666}
+.badge{padding:4px 8px;border-radius:6px;color:#fff;font-weight:700;font-size:12px;display:inline-block}
+.monday{background:#ff7043}.tuesday{background:#ff9800}.wednesday{background:#4caf50}.thursday{background:#3f51b5}.friday{background:#9c27b0}.saturday{background:#009688}.sunday{background:#795548}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sidebar{position:fixed;left:-280px;top:0;width:280px;height:100%;background:#111;color:#fff;padding:16px;transition:.3s;z-index:20;overflow:auto}
+.sidebar h3{margin-top:0}
+.sidebar a{color:#fff;display:block;margin:10px 0;text-decoration:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;z-index:15}
+footer{background:#222;color:#fff;text-align:center;padding:14px;margin-top:20px}
+
+/* Flow steps */
+.step{display:none}
+.step.active{display:block}
+.step-header{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.step-chip{padding:6px 10px;border-radius:20px;background:#eee}
+.step-chip.active{background:var(--brand);color:#fff}
+
+/* Cart */
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #ddd}
+.total{font-size:18px;font-weight:800}
+
+/* Responsive */
+@media (max-width:600px){
+  h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+<div id="sidebar" class="sidebar">
+  <h3>Account</h3>
+  <a href="#" onclick="showAuth('login')">Login</a>
+  <a href="#" onclick="showAuth('signup')">Create Account</a>
+  <div id="authBox" class="card" style="display:none;background:#fff;color:#000"></div>
+</div>
+
+<header>
+  <div class="header-row">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <h1>🍱 Ghar Ka Dabba</h1>
+  </div>
+</header>
+
+<nav>
+  <a href="#menu">Menu</a>
+  <a href="#plans">Plans</a>
+  <a href="#orderFlow">Order Online</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <section id="menu">
+    <div class="card">
+      <div class="row">
+        <h2>Weekly Menu</h2>
+        <div>
+          <button class="button" onclick="startOrder()">Order Online</button>
+          <a class="button secondary" href="https://wa.me/918686686545">WhatsApp</a>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="badge monday">Monday</span><hr>
+          <b>Morning:</b> Bhendi Roti Kuri Rice<hr>
+          <b>Dinner:</b> Rice + 2 Kuri + Aachar
+        </div>
+        <div class="card"><span class="badge tuesday">Tuesday</span><hr>
+          <b>Morning:</b> Baigan Fry Roti Kuri Rice<hr>
+          <b>Dinner:</b> Rice + 2 Kuri + Aachar
+        </div>
+        <div class="card"><span class="badge wednesday">Wednesday</span><hr>
+          <b>Morning:</b> Cabbage Fry Roti Rice<hr>
+          <b>Dinner:</b> Rice + 2 Kuri + Papad
+        </div>
+        <div class="card"><span class="badge thursday">Thursday</span><hr>
+          <b>Morning:</b> Bhendi Fry with Besan<hr>
+          <b>Dinner:</b> Rice + 2 Kuri + Aachar
+        </div>
+        <div class="card"><span class="badge friday">Friday</span><hr>
+          <b>Morning:</b> Idli Upma Sambar<hr>
+          <b>Dinner:</b> Bagara Khana Dalcha
+        </div>
+        <div class="card"><span class="badge saturday">Saturday</span><hr>
+          <b>Morning:</b> Phalli Roti Rice<hr>
+          <b>Dinner:</b> Veg Biryani + Kari
+        </div>
+        <div class="card"><span class="badge sunday">Sunday</span><hr>
+          <b>Morning:</b> Khichdi<hr>
+          <b>Dinner:</b> Papad
+        </div>
+      </div>
+      <p class="small">Note: Weekly menu changes to keep meals fresh.</p>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="card">
+      <h2>Monthly Plans</h2>
+      <div class="grid">
+        <div class="card">
+          <b>Basic Plan</b>
+          <select onchange="showPlanPrice(this,'p1')">
+            <option value="">Select Meal</option>
+            <option value="2999">Breakfast - ₹2999</option>
+            <option value="2999">Lunch - ₹2999</option>
+            <option value="2999">Dinner - ₹2999</option>
+          </select>
+          <p id="p1"></p>
+        </div>
+        <div class="card">
+          <b>Standard Plan</b>
+          <select onchange="showPlanPrice(this,'p2')">
+            <option value="">Select Meal</option>
+            <option value="4999">2 Meals - ₹4999</option>
+            <option value="6999">3 Meals - ₹6999</option>
+          </select>
+          <p id="p2"></p>
+        </div>
+        <div class="card">
+          <b>Premium Plan</b>
+          <select onchange="showPlanPrice(this,'p3')">
+            <option value="">Select Meal</option>
+            <option value="7000">Custom Meals - ₹7000</option>
+            <option value="3999">Single Meal - ₹3999</option>
+          </select>
+          <p id="p3"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="orderFlow">
+    <div class="card">
+      <h2>Order Online (Events Only)</h2>
+      <div class="step-header">
+        <div class="step-chip active" id="chip1">1. Location</div>
+        <div class="step-chip" id="chip2">2. Select Meals</div>
+        <div class="step-chip" id="chip3">3. Cart</div>
+        <div class="step-chip" id="chip4">4. Payment</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="step active" id="step1">
+        <h3>Select Location</h3>
+        <input id="loc" placeholder="Enter your address / area">
+        <input id="members" type="number" placeholder="Number of members (min 15)">
+        <button class="button" onclick="toMeals()">Next</button>
+        <p class="small">We accept online orders only for events (min 15 members).</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" id="step2">
+        <h3>Choose Menu (Per Member Pricing)</h3>
+        <div class="grid">
+          <div class="card">
+            <b>Veg Meal</b>
+            <p>₹120 per member</p>
+            <input type="number" min="0" value="0" id="vegQty">
+          </div>
+          <div class="card">
+            <b>Special Veg (Biryani)</b>
+            <p>₹180 per member</p>
+            <input type="number" min="0" value="0" id="spVegQty">
+          </div>
+        </div>
+        <button class="button" onclick="toCart()">Add to Cart</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" id="step3">
+        <h3>Cart</h3>
+        <div id="cartBox"></div>
+        <p class="total" id="total"></p>
+        <button class="button" onclick="toPayment()">Proceed to Payment</button>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step" id="step4">
+        <h3>Payment</h3>
+        <select id="payMode">
+          <option>UPI</option>
+          <option>Card</option>
+          <option>Net Banking</option>
+        </select>
+        <button class="button" onclick="placeOrder()">Pay & Place Order</button>
+        <p id="orderMsg"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>Contact</h2>
+      Phone: 8686686545<br>
+      Email: Gharkadabba2026@gmail.com<br>
+      WhatsApp: 8686686545<br>
+      Instagram: _______<br>
+      Facebook: _______
+    </div>
+  </section>
+
+</div>
+
+<footer>© 2026 Ghar Ka Dabba</footer>
+
+<script>
+// Sidebar
+function toggleMenu(){
+  const s=document.getElementById('sidebar');
+  const o=document.getElementById('overlay');
+  if(s.style.left==='0px'){s.style.left='-280px';o.style.display='none';}
+  else{s.style.left='0px';o.style.display='block';}
+}
+
+// Auth (localStorage mock DB)
+function showAuth(type){
+  const box=document.getElementById('authBox');
+  box.style.display='block';
+  if(type==='signup'){
+    box.innerHTML=`
+      <h3>Sign Up</h3>
+      <input id="name" placeholder="Name">
+      <input id="phone" placeholder="Phone Number">
+      <input id="dob" type="date" placeholder="DOB">
+      <input id="email" placeholder="Email">
+      <input id="location" placeholder="Location">
+      <select id="plan">
+        <option>Basic</option><option>Standard</option><option>Premium</option>
+      </select>
+      <button class="button" onclick="signup()">Create Account</button>
+      <p id="authMsg"></p>
+    `;
+  } else {
+    box.innerHTML=`
+      <h3>Login</h3>
+      <input id="lphone" placeholder="Phone Number">
+      <button class="button" onclick="login()">Login</button>
+      <p id="authMsg"></p>
+    `;
+  }
+}
+
+function signup(){
+  const user={
+    name:val('name'),phone:val('phone'),dob:val('dob'),
+    email:val('email'),location:val('location'),plan:val('plan')
+  };
+  if(!user.phone){msg('authMsg','Enter phone');return;}
+  localStorage.setItem('gkd_user_'+user.phone,JSON.stringify(user));
+  msg('authMsg','Account created!');
+}
+function login(){
+  const phone=val('lphone');
+  const u=localStorage.getItem('gkd_user_'+phone);
+  msg('authMsg', u ? 'Login successful' : 'User not found');
+}
+function val(id){return document.getElementById(id).value}
+function msg(id,t){document.getElementById(id).innerText=t}
+
+// Plans
+function showPlanPrice(sel,id){
+  document.getElementById(id).innerText = sel.value ? 'Price: ₹'+sel.value : '';
+}
+
+// Order Flow
+function startOrder(){
+  document.getElementById('orderFlow').scrollIntoView({behavior:'smooth'});
+}
+
+function setStep(n){
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('step'+i).classList.remove('active');
+    document.getElementById('chip'+i).classList.remove('active');
+  });
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('chip'+n).classList.add('active');
+}
+
+function toMeals(){
+  const members=+val('members');
+  if(members<15){alert('Minimum 15 members required');return;}
+  setStep(2);
+}
+
+let CART={};
+function toCart(){
+  const veg=+val('vegQty');
+  const sp=+val('spVegQty');
+  CART={veg,sp};
+  renderCart();
+  setStep(3);
+}
+
+function renderCart(){
+  const members=+val('members');
+  const vegTotal=CART.veg*120;
+  const spTotal=CART.sp*180;
+  const total=(vegTotal+spTotal);
+  const box=document.getElementById('cartBox');
+  box.innerHTML=`
+    <div class='cart-item'><span>Veg Meal x ${CART.veg}</span><span>₹${vegTotal}</span></div>
+    <div class='cart-item'><span>Special Veg x ${CART.sp}</span><span>₹${spTotal}</span></div>
+  `;
+  document.getElementById('total').innerText='Total: ₹'+total;
+}
+
+function toPayment(){
+  setStep(4);
+}
+
+function placeOrder(){
+  document.getElementById('orderMsg').innerText='Order placed successfully!';
+}
+</script>
+
+</body>
+</html>
